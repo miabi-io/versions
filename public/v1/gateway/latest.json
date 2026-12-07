@@ -2,10 +2,10 @@
   "$schema": "https://versions.miabi.io/schema/v1.json",
   "component": "gateway",
   "stable": {
-    "version": "1.2.2",
-    "released_at": "2026-11-22T17:44:14Z",
-    "release_url": "https://github.com/jkaninda/goma-gateway/releases/tag/v1.2.2",
+    "version": "1.2.4",
+    "released_at": "2026-12-07T19:09:07Z",
+    "release_url": "https://github.com/jkaninda/goma-gateway/releases/tag/v1.2.4",
     "reason": "bugfix",
-    "image": "jkaninda/goma-gateway:1.2.2"
+    "image": "jkaninda/goma-gateway:1.2.4"
   }
 }
