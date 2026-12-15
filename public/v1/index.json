@@ -1,6 +1,6 @@
 {
   "$schema": "https://versions.miabi.io/schema/v1.json",
-  "generated_at": "2026-12-15T04:06:43Z",
+  "generated_at": "2026-12-15T05:04:20Z",
   "components": {
     "agent": {
       "stable": {
@@ -46,11 +46,11 @@
     },
     "runner": {
       "stable": {
-        "version": "0.2.1",
-        "released_at": "2026-12-05T07:58:26Z",
-        "release_url": "https://github.com/miabi-io/runner/releases/tag/v0.2.1",
+        "version": "0.3.0",
+        "released_at": "2026-12-15T05:04:20Z",
+        "release_url": "https://github.com/miabi-io/runner/releases/tag/v0.3.0",
         "reason": "bugfix",
-        "image": "miabi/runner:0.2.1"
+        "image": "miabi/runner:0.3.0"
       }
     }
   }
