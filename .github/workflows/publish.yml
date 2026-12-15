@@ -1,0 +1,102 @@
+name: Publish
+
+run-name: Publish ${{ inputs.component }} ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: Component
+        type: choice
+        required: true
+        options: [miabi, agent, runner, gateway, cli]
+      version:
+        description: Version or tag, e.g. v0.7.0 (a "-" suffix publishes to the prerelease channel)
+        type: string
+        required: true
+      reason:
+        description: Reason
+        type: choice
+        default: bugfix
+        options: [bugfix, feature, security, other]
+      changelog-url:
+        description: Release notes URL (optional)
+        type: string
+        default: ""
+      components:
+        description: "miabi only: tested bundle, e.g. gateway=1.1.1,agent=0.7.0,runner=0.2.2,cli=0.21.0"
+        type: string
+        default: ""
+      released-at:
+        description: Release time, RFC3339 (default now)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+# Every publish rewrites v1/index.json, so parallel runs would open pull requests that conflict.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check inputs
+        env:
+          COMPONENT: ${{ inputs.component }}
+          BUNDLE: ${{ inputs.components }}
+        run: |
+          # uses: ./ runs the publishing code from the dispatched branch, not from main.
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Run Publish from main, not ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          if [ -n "$BUNDLE" ] && [ "$COMPONENT" != miabi ]; then
+            echo "::error::components is only for miabi"
+            exit 1
+          fi
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Check the releases exist
+        env:
+          GOWORK: "off"
+          GH_TOKEN: ${{ github.token }}
+          COMPONENT: ${{ inputs.component }}
+          VERSION: ${{ inputs.version }}
+          BUNDLE: ${{ inputs.components }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for pair in "${COMPONENT}=${VERSION}" ${BUNDLE//,/ }; do
+            name="${pair%%=*}"
+            version="${pair#*=}"
+            tag="v${version#v}"
+            repo="$(go run ./cmd/versions repo -component "$name")"
+            if gh api "repos/${repo}/git/ref/tags/${tag}" --silent 2>/dev/null; then
+              echo "${name} ${tag}: found in ${repo}"
+            else
+              echo "::error::${name} ${tag}: no such tag in ${repo}"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      # A pull request opened with GITHUB_TOKEN would not trigger Validate, which gates the merge.
+      - uses: ./
+        with:
+          component: ${{ inputs.component }}
+          version: ${{ inputs.version }}
+          reason: ${{ inputs.reason }}
+          changelog-url: ${{ inputs.changelog-url }}
+          components: ${{ inputs.components }}
+          released-at: ${{ inputs.released-at }}
+          token: ${{ secrets.VERSIONS_TOKEN }}

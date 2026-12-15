@@ -73,6 +73,13 @@ The action updates the manifest, regenerates `v1/index.json`, and opens a pull r
 repository merges it once **Validate** passes. The release job does not wait for the merge.
 Re-running a release is a no-op. An older version than the one published is refused.
 
+### Manually
+
+For a component without a release workflow (the gateway), or to backfill a missed release:
+**Actions → Publish → Run workflow**, pick the component and enter the version. It runs the same
+action and opens the same pull request. Set `released-at` when backfilling, or the release is
+dated now.
+
 ## Local use
 
 ```bash

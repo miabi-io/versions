@@ -4,6 +4,7 @@
 //	              [-released-at RFC3339] [-components gateway=1.1.1,agent=0.6.3] [-skip-older] [-dir public]
 //	versions index    [-dir public]
 //	versions validate [-dir public] [-previous base/public]
+//	versions repo     -component agent
 package main
 
 import (
@@ -36,6 +37,16 @@ func main() {
 		if err = versions.Validate(*dir, *previous); err == nil {
 			fmt.Println("ok")
 		}
+	case "repo":
+		fs := flag.NewFlagSet("repo", flag.ExitOnError)
+		component := fs.String("component", "", "component name")
+		_ = fs.Parse(os.Args[2:])
+		c, ok := versions.Lookup(*component)
+		if !ok {
+			err = fmt.Errorf("unknown component %q", *component)
+			break
+		}
+		fmt.Println(c.Repo)
 	default:
 		usage()
 	}
@@ -87,6 +98,6 @@ func versionOf(r *versions.Release) string {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: versions bump|index|validate [flags]")
+	fmt.Fprintln(os.Stderr, "usage: versions bump|index|validate|repo [flags]")
 	os.Exit(2)
 }
