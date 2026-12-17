@@ -7,5 +7,12 @@
     "release_url": "https://github.com/miabi-io/runner/releases/tag/v0.3.0",
     "reason": "bugfix",
     "image": "miabi/runner:0.3.0"
+  },
+  "prerelease": {
+    "version": "0.4.0-rc.1",
+    "released_at": "2026-12-17T06:45:39Z",
+    "release_url": "https://github.com/miabi-io/runner/releases/tag/v0.4.0-rc.1",
+    "reason": "bugfix",
+    "image": "miabi/runner:0.4.0-rc.1"
   }
 }
