@@ -3,13 +3,13 @@
   "component": "miabi",
   "stable": {
     "version": "1.10.37",
-    "released_at": "2026-12-21T20:38:26Z",
+    "released_at": "2026-12-21T22:38:35Z",
     "release_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.37",
     "reason": "bugfix",
     "image": "miabi/miabi:1.10.37",
     "components": {
       "agent": "0.7.0",
-      "cli": "0.28.0",
+      "cli": "0.28.1",
       "gateway": "1.2.4",
       "runner": "0.5.0"
     }
