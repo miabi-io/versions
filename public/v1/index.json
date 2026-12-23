@@ -1,6 +1,6 @@
 {
   "$schema": "https://versions.miabi.io/schema/v1.json",
-  "generated_at": "2026-12-23T22:14:55Z",
+  "generated_at": "2026-12-23T22:54:56Z",
   "components": {
     "agent": {
       "stable": {
@@ -22,25 +22,25 @@
     },
     "gateway": {
       "stable": {
-        "version": "1.2.5",
-        "released_at": "2026-12-22T06:11:29Z",
-        "release_url": "https://github.com/jkaninda/goma-gateway/releases/tag/v1.2.5",
+        "version": "1.2.6",
+        "released_at": "2026-12-23T22:54:56Z",
+        "release_url": "https://github.com/jkaninda/goma-gateway/releases/tag/v1.2.6",
         "reason": "bugfix",
-        "image": "jkaninda/goma-gateway:1.2.5"
+        "image": "jkaninda/goma-gateway:1.2.6"
       }
     },
     "miabi": {
       "stable": {
-        "version": "1.10.37",
-        "released_at": "2026-12-21T22:38:35Z",
-        "release_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.37",
+        "version": "1.10.38",
+        "released_at": "2026-12-23T22:54:56Z",
+        "release_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.38",
         "reason": "bugfix",
-        "image": "miabi/miabi:1.10.37",
+        "image": "miabi/miabi:1.10.38",
         "components": {
           "agent": "0.7.0",
-          "cli": "0.28.1",
-          "gateway": "1.2.4",
-          "runner": "0.5.0"
+          "cli": "0.28.2",
+          "gateway": "1.2.6",
+          "runner": "0.5.1"
         }
       }
     },
