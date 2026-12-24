@@ -6,6 +6,7 @@
     "released_at": "2026-12-15T04:06:43Z",
     "release_url": "https://github.com/miabi-io/agent/releases/tag/v0.7.0",
     "reason": "bugfix",
-    "image": "miabi/agent:0.7.0"
+    "image": "miabi/agent:0.7.0",
+    "image_digest": "sha256:4c8eb86d3bc630bda8d1897640c2b398c3b91d9fbf87e60e4db3d0bacd3da45c"
   }
 }

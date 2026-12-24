@@ -6,6 +6,7 @@
     "released_at": "2026-12-23T22:14:55Z",
     "release_url": "https://github.com/miabi-io/cli/releases/tag/v0.28.2",
     "reason": "bugfix",
-    "image": "miabi/cli:0.28.2"
+    "image": "miabi/cli:0.28.2",
+    "image_digest": "sha256:c6330a49eba88874d40865ad6c6e4781b929802be043232ff2bf315397e62a93"
   }
 }

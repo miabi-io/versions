@@ -114,6 +114,9 @@ func validateRelease(c Component, channel string, r *Release) []string {
 	if c.Image == "" && r.Image != "" {
 		bad("image set on a component that ships no image")
 	}
+	if r.ImageDigest != "" && (r.Image == "" || !digestPattern.MatchString(r.ImageDigest)) {
+		bad("image_digest %q must be sha256:<64 hex> of a set image", r.ImageDigest)
+	}
 	if len(r.Components) > 0 && !c.Bundles {
 		bad("components set on a component that records no bundle")
 	}

@@ -25,6 +25,11 @@
           "description": "security means consumers should surface the update prominently."
         },
         "image": { "type": "string", "description": "Container image reference for this version." },
+        "image_digest": {
+          "type": "string",
+          "description": "Digest the image tag pointed at when the release was published, covering every platform.",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
         "components": {
           "type": "object",
           "description": "miabi only: the versions of the other components this release was tested with.",
