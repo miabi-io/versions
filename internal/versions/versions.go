@@ -65,6 +65,7 @@ type Release struct {
 	ChangelogURL string            `json:"changelog_url,omitempty"`
 	Reason       string            `json:"reason"`
 	Image        string            `json:"image,omitempty"`
+	ImageDigest  string            `json:"image_digest,omitempty"`
 	Components   map[string]string `json:"components,omitempty"`
 }
 

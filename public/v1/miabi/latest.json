@@ -7,6 +7,7 @@
     "release_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.38",
     "reason": "security",
     "image": "miabi/miabi:1.10.38",
+    "image_digest": "sha256:120635125ae18551a3683d42d3a36b4dfab12ab6af4ef2cb7f7838e35099bc3f",
     "components": {
       "agent": "0.7.0",
       "cli": "0.28.2",

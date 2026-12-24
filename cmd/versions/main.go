@@ -68,7 +68,7 @@ func bump(args []string) error {
 	skipOlder := fs.Bool("skip-older", false, "treat a version not newer than the published one as a no-op")
 	_ = fs.Parse(args)
 
-	in := versions.BumpInput{Component: *component, Version: *version, Reason: *reason, ChangelogURL: *changelog, SkipOlder: *skipOlder}
+	in := versions.BumpInput{Component: *component, Version: *version, Reason: *reason, ChangelogURL: *changelog, SkipOlder: *skipOlder, Digest: versions.NewDockerHub().Digest}
 	if *releasedAt != "" {
 		t, err := time.Parse(time.RFC3339, *releasedAt)
 		if err != nil {

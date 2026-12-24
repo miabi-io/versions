@@ -24,6 +24,7 @@ Components: `miabi`, `agent`, `runner`, `gateway`, `cli`.
     "release_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.18",
     "reason": "bugfix",
     "image": "miabi/miabi:1.10.18",
+    "image_digest": "sha256:<64 hex>",
     "components": { "agent": "0.6.2", "cli": "0.20.0", "gateway": "1.1.1", "runner": "0.2.0" }
   }
 }
@@ -33,6 +34,8 @@ Components: `miabi`, `agent`, `runner`, `gateway`, `cli`.
   `prerelease`. It is dropped automatically once a stable release reaches it.
 - `version` has no leading `v` (Docker tag style).
 - `reason` is `bugfix`, `feature`, `security` or `other`. Consumers show `security` prominently.
+- `image_digest` is what the `image` tag pointed at when the release was published, for all platforms.
+  Pin with `<repository>@<image_digest>`. Releases published before the field existed may lack it.
 - `components` (miabi only) is the bundle the release was tested with. Goma Gateway is offered at
   this version, not Goma's own latest.
 
@@ -71,6 +74,8 @@ so an empty value carries the whole bundle forward.
 
 `also` publishes other components released alongside without adding them to the bundle, with the
 same rule.
+
+The image digest is read from Docker Hub, so publishing fails when the image is not pushed yet.
 
 The action updates the manifest, regenerates `v1/index.json`, and opens a pull request; the
 repository merges it once **Validate** passes. The release job does not wait for the merge.

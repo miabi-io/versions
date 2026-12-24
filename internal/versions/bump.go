@@ -21,6 +21,8 @@ type BumpInput struct {
 	// carries another component: an older Miabi line pinning an older gateway, or a bundle entry that is
 	// already published, whose release date must not be rewritten.
 	SkipOlder bool
+	// Digest resolves the released image to its digest; nil records none.
+	Digest func(image string) (string, error)
 }
 
 // Bump records a release on its channel and regenerates the index. Re-publishing the current version is
@@ -86,6 +88,11 @@ func Bump(root string, in BumpInput) (*Manifest, error) {
 		}
 	}
 
+	if rel.Image != "" && in.Digest != nil {
+		if rel.ImageDigest, err = in.Digest(rel.Image); err != nil {
+			return nil, err
+		}
+	}
 	if err := WriteManifest(root, m); err != nil {
 		return nil, err
 	}

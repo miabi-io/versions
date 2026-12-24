@@ -6,6 +6,7 @@
     "released_at": "2026-12-23T22:54:56Z",
     "release_url": "https://github.com/jkaninda/goma-gateway/releases/tag/v1.2.6",
     "reason": "bugfix",
-    "image": "jkaninda/goma-gateway:1.2.6"
+    "image": "jkaninda/goma-gateway:1.2.6",
+    "image_digest": "sha256:fd6ad709724ba8833c8dc7a6693b80b57cd38b04c458025d97177bd04c5c6db3"
   }
 }
