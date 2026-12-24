@@ -3,9 +3,9 @@
   "component": "miabi",
   "stable": {
     "version": "1.10.38",
-    "released_at": "2026-12-23T22:54:56Z",
+    "released_at": "2026-12-24T02:49:43Z",
     "release_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.38",
-    "reason": "bugfix",
+    "reason": "security",
     "image": "miabi/miabi:1.10.38",
     "components": {
       "agent": "0.7.0",
