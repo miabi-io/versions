@@ -2,6 +2,7 @@ package versions
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"time"
@@ -14,7 +15,7 @@ type BumpInput struct {
 	Reason       string
 	ChangelogURL string
 	ReleasedAt   time.Time
-	// Components is the tested bundle, "name=version" pairs; only a bundling component accepts it.
+	// Components is the tested bundle; an entry left out keeps its published version.
 	Components map[string]string
 	// SkipOlder makes a version that is not newer than the published one a no-op, for a release that also
 	// carries another component: an older Miabi line pinning an older gateway, or a bundle entry that is
@@ -54,7 +55,6 @@ func Bump(root string, in BumpInput) (*Manifest, error) {
 		ReleaseURL:   fmt.Sprintf("https://github.com/%s/releases/tag/v%s", comp.Repo, version),
 		ChangelogURL: in.ChangelogURL,
 		Reason:       reason,
-		Components:   in.Components,
 	}
 	if comp.Image != "" {
 		rel.Image = comp.Image + ":" + version
@@ -67,6 +67,7 @@ func Bump(root string, in BumpInput) (*Manifest, error) {
 	if in.SkipOlder && notNewer(m, version) {
 		return m, nil
 	}
+	rel.Components = mergeBundle(m, version, in.Components)
 	if IsPrerelease(version) {
 		if m.Stable != nil && Compare(version, m.Stable.Version) <= 0 {
 			return nil, fmt.Errorf("prerelease %s is not newer than stable %s", version, m.Stable.Version)
@@ -89,6 +90,25 @@ func Bump(root string, in BumpInput) (*Manifest, error) {
 		return nil, err
 	}
 	return m, WriteIndex(root)
+}
+
+// mergeBundle overlays bundle on the one recorded by the newest published release not newer than version.
+func mergeBundle(m *Manifest, version string, bundle map[string]string) map[string]string {
+	var base *Release
+	for _, r := range []*Release{m.Stable, m.Prerelease} {
+		if r == nil || len(r.Components) == 0 || Compare(r.Version, version) > 0 {
+			continue
+		}
+		if base == nil || Compare(r.Version, base.Version) > 0 {
+			base = r
+		}
+	}
+	if base == nil {
+		return bundle
+	}
+	out := maps.Clone(base.Components)
+	maps.Copy(out, bundle)
+	return out
 }
 
 func notNewer(m *Manifest, version string) bool {
