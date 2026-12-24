@@ -24,7 +24,7 @@ on:
         type: string
         default: ""
       components:
-        description: "miabi only: tested bundle, e.g. gateway=1.1.1,agent=0.7.0,runner=0.2.2,cli=0.21.0"
+        description: "miabi only: tested bundle, e.g. gateway=1.1.1,agent=0.7.0,runner=0.2.2,cli=0.21.0; anything left out keeps its published version"
         type: string
         default: ""
       released-at:

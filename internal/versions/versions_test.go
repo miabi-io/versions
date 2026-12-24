@@ -1,6 +1,7 @@
 package versions
 
 import (
+	"maps"
 	"os"
 	"strings"
 	"testing"
@@ -56,6 +57,29 @@ func TestBumpChannels(t *testing.T) {
 	if err := Validate(root, ""); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func TestBumpKeepsPublishedBundle(t *testing.T) {
+	root := t.TempDir()
+	check := func(got, want map[string]string) {
+		t.Helper()
+		if !maps.Equal(got, want) {
+			t.Fatalf("bundle = %v, want %v", got, want)
+		}
+	}
+	v1 := map[string]string{"gateway": "1.2.5", "agent": "0.7.0"}
+	mustBump(t, root, BumpInput{Component: "miabi", Version: "1.10.38", Components: v1})
+
+	check(mustBump(t, root, BumpInput{Component: "miabi", Version: "1.10.38"}).Stable.Components, v1)
+	check(mustBump(t, root, BumpInput{Component: "miabi", Version: "1.10.39"}).Stable.Components, v1)
+
+	rc := map[string]string{"gateway": "1.3.0", "agent": "0.7.0"}
+	m := mustBump(t, root, BumpInput{Component: "miabi", Version: "1.11.0-rc.1", Components: map[string]string{"gateway": "1.3.0"}})
+	check(m.Prerelease.Components, rc)
+	check(m.Stable.Components, v1)
+
+	check(mustBump(t, root, BumpInput{Component: "miabi", Version: "1.10.40"}).Stable.Components, v1)
+	check(mustBump(t, root, BumpInput{Component: "miabi", Version: "1.11.0"}).Stable.Components, rc)
 }
 
 func TestBumpRefuses(t *testing.T) {

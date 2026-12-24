@@ -66,6 +66,9 @@ moves `gateway.stable`; one that is not newer is left as it is:
     token: ${{ secrets.VERSIONS_TOKEN }}
 ```
 
+A bundled component left out of `components` keeps the version recorded by the previous Miabi release,
+so an empty value carries the whole bundle forward.
+
 `also` publishes other components released alongside without adding them to the bundle, with the
 same rule.
 
