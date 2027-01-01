@@ -2,11 +2,11 @@
   "$schema": "https://versions.miabi.io/schema/v1.json",
   "component": "gateway",
   "stable": {
-    "version": "1.2.7",
-    "released_at": "2026-12-27T01:51:38Z",
-    "release_url": "https://github.com/jkaninda/goma-gateway/releases/tag/v1.2.7",
+    "version": "1.2.8",
+    "released_at": "2027-01-01T12:56:02Z",
+    "release_url": "https://github.com/jkaninda/goma-gateway/releases/tag/v1.2.8",
     "reason": "bugfix",
-    "image": "jkaninda/goma-gateway:1.2.7",
-    "image_digest": "sha256:ee307b3708be4fc0f0b436834779ace153e39035f4e4e0327b6b4ca3257b4496"
+    "image": "jkaninda/goma-gateway:1.2.8",
+    "image_digest": "sha256:fc6718439ea9cfde77be122c5be3c127c54f5b62b828e4f43db1889ac07444f5"
   }
 }
