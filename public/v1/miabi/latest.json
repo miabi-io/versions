@@ -3,9 +3,10 @@
   "component": "miabi",
   "stable": {
     "version": "1.10.41",
-    "released_at": "2027-01-01T12:56:02Z",
+    "released_at": "2027-01-01T13:13:46Z",
     "release_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.41",
-    "reason": "bugfix",
+    "changelog_url": "https://github.com/miabi-io/miabi/releases/tag/v1.10.41",
+    "reason": "security",
     "image": "miabi/miabi:1.10.41",
     "image_digest": "sha256:bc8e9180337820a472bcc085f573fb074b0c15bbd4fffe74cf507926fc66ca0e",
     "components": {
